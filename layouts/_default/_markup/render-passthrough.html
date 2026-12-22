@@ -1,0 +1,6 @@
+{{- if .Page.Params.math -}}
+  {{- transform.ToMath .Inner (dict "displayMode" (eq .Type "block")) -}}
+{{- else -}}
+  {{- $delimiter := cond (eq .Type "block") "$$" "$" -}}
+  {{- $delimiter }}{{ .Inner }}{{ $delimiter -}}
+{{- end -}}

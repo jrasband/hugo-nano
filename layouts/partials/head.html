@@ -3,12 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: light)">
-<link rel="icon" type="image/x-icon" href="/favicon-light.svg">
-
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<script>{{ (resources.Get "js/main.js" | minify).Content | safeJS }}</script>
+{{ $description := .Description | default (cond .IsHome .Site.Params.home.description .Summary) | plainify | htmlUnescape }}
+{{ $image := .Params.image | default .Site.Params.image }}
 
 <!-- CSS Stylesheet -->
 {{ $styles := resources.Get "css/styles.css" | minify | fingerprint }}
@@ -20,30 +17,21 @@
 <!-- Primary Meta Tags -->
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
 <meta name="title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}" />
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsHome }}{{ .Site.Params.home.description }}{{ else }}{{ .Summary }}{{ end }}{{ end }}" />
+<meta name="description" content="{{ $description }}" />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
 <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}" />
-<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsHome }}{{ .Site.Params.home.description }}{{ else }}{{ .Summary }}{{ end }}{{ end }}" />
-<meta property="og:image" content="{{ "/nano.png" | absURL }}" />
+<meta property="og:description" content="{{ $description }}" />
+{{ with $image }}<meta property="og:image" content="{{ . | absURL }}" />{{ end }}
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content="{{ .Permalink }}" />
-<meta property="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}" />
-<meta property="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsHome }}{{ .Site.Params.home.description }}{{ else }}{{ .Summary }}{{ end }}{{ end }}" />
-<meta property="twitter:image" content="{{ "/nano.png" | absURL }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content="{{ .Permalink }}" />
+<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}" />
+<meta name="twitter:description" content="{{ $description }}" />
+{{ with $image }}<meta name="twitter:image" content="{{ . | absURL }}" />{{ end }}
 
 <!-- RSS Link -->
-<link rel="alternate" type="application/rss+xml" title="{{ .Site.Params.name }}" href="{{ "/index.xml" | absURL }}" />
-
-<!-- JS Script -->
-{{ $script := resources.Get "js/main.js" | minify | fingerprint }}
-<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous" defer></script>
-
-<!-- KaTeX Math Rendering -->
-{{ if .Params.math }}
-  {{ partial "math.html" . }}
-{{ end }}
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Params.name }}" href="{{ "blog/index.xml" | absURL }}" />

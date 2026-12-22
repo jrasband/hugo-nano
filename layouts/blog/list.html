@@ -5,7 +5,7 @@
       Blog
     </h1>
     <div class="post-list">
-      {{ $posts := (where .Pages "Params.draft" "!=" true).ByDate.Reverse }}
+      {{ $posts := .RegularPages.ByDate.Reverse }}
       {{ range $posts.GroupByDate "2006" }}
         <section class="animate section-intro">
           <h2 class="font-semibold text-black-white">

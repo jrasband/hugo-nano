@@ -1,5 +1,8 @@
 <a href="{{ .RelPermalink }}" class="arrow-card">
   <div class="arrow-card-content">
+    {{ if eq .Section "blog" }}
+      <time class="text-sm" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    {{ end }}
     <div class="arrow-card-title">
       {{ .Title }}
     </div>

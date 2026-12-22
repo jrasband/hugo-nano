@@ -17,8 +17,26 @@
       {{ .Title }}
     </h1>
   </div>
+  {{ with .Params.book }}
+    <p class="text-sm">
+      <cite>{{ .title }}</cite>{{ with .author }} by {{ . }}{{ end }}{{ with .year }} ({{ . }}){{ end }}
+    </p>
+  {{ end }}
+  {{ $auto := and (ge .WordCount 800) (ge (len (findRE "<li>" .TableOfContents)) 3) }}
+  {{ if and (.Param "toc" | default $auto) (in .TableOfContents "<li>") }}
+    <details class="contents">
+      <summary>On this page</summary>
+      {{ .TableOfContents }}
+    </details>
+  {{ end }}
   <article class="animate">
     {{ .Content }}
   </article>
+  {{ if or .PrevInSection .NextInSection }}
+    <nav class="post-links" aria-label="More posts">
+      {{ with .PrevInSection }}<a rel="prev" href="{{ .RelPermalink }}">← Older · {{ .Title }}</a>{{ end }}
+      {{ with .NextInSection }}<a rel="next" href="{{ .RelPermalink }}">Newer · {{ .Title }} →</a>{{ end }}
+    </nav>
+  {{ end }}
 </div>
 {{ end }}

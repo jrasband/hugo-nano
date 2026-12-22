@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="container">
   <h1 class="animate font-semibold text-black-white">
-    {{ .Title }} <span class="text-xl"></span> 
+    {{ .Title }}
   </h1>
   <div class="page-sections">
     <section>
@@ -20,7 +20,7 @@
         </a>
       </div>
       <ul class="post-list">
-        {{ $posts := where (where .Site.RegularPages "Section" "blog") "Params.draft" "!=" true }}
+        {{ $posts := where .Site.RegularPages "Section" "blog" }}
         {{ $latest_posts := $posts.ByDate.Reverse | first .Site.Params.numPostsOnHomepage }}
         {{ range $latest_posts }}
           <li>
@@ -72,6 +72,7 @@
       </ul>
     </section>
 
+    {{ with where .Site.RegularPages "Section" "projects" }}
     <section class="animate section-with-list">
       <div class="flex-between-center">
         <h2 class="font-semibold text-black-white">
@@ -82,8 +83,7 @@
         </a>
       </div>
       <ul class="post-list">
-        {{ $projects := where (where .Site.RegularPages "Section" "projects") "Params.draft" "!=" true }}
-        {{ $latest_projects := $projects.ByDate.Reverse | first .Site.Params.numProjectsOnHomepage }}
+        {{ $latest_projects := .ByDate.Reverse | first $.Site.Params.numProjectsOnHomepage }}
         {{ range $latest_projects }}
           <li>
             {{ partial "arrowcard.html" . }}
@@ -91,6 +91,7 @@
         {{ end }}
       </ul>
     </section>
+    {{ end }}
 
     <section class="animate section-intro">
       <h2 class="font-semibold text-black-white">
@@ -105,6 +106,9 @@
             /
           </li>
         {{ end }}
+        <li class="social-item">
+          <a href="{{ "blog/index.xml" | relURL }}" class="underline-link">RSS</a> /
+        </li>
         <li class="line-clamp-1">
           <a href="mailto:{{ .Site.Params.email }}" aria-label="Email {{ .Site.Params.name }}" class="underline-link">
             {{ .Site.Params.email }}

@@ -4,7 +4,11 @@
       {{ .Site.Params.name }}
     </a>
     <nav class="site-nav">
-      {{ range $index, $item := .Site.Menus.main }}
+      {{ $menu := .Site.Menus.main }}
+      {{ if not (where .Site.RegularPages "Section" "projects") }}
+        {{ $menu = where $menu "URL" "ne" "/projects/" }}
+      {{ end }}
+      {{ range $index, $item := $menu }}
         {{ if gt $index 0 }}
           <span class="separator">/</span>
         {{ end }}

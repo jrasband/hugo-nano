@@ -5,7 +5,7 @@
       Projects
     </h1>
     <ul class="animate post-list">
-      {{ $projects := (where .Pages "Params.draft" "!=" true).ByDate.Reverse }}
+      {{ $projects := .RegularPages.ByDate.Reverse }}
       {{ range $projects }}
         <li>
           {{ partial "arrowcard.html" . }}
